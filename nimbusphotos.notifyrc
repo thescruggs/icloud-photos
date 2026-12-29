@@ -1,0 +1,14 @@
+[Global]
+IconName=folder-cloud
+Comment=Nimbus Photos
+DesktopEntry=org.thescruggs.nimbusphotos
+
+[Event/downloadFinished]
+Name=Download finished
+Comment=Original photos or videos finished downloading
+Action=Popup
+
+[Event/uploadFinished]
+Name=Upload finished
+Comment=Photos or videos finished uploading to iCloud
+Action=Popup

@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Builds Nimbus Photos from the local git checkout this file lives in.
+# Usage: cd packaging/arch && makepkg -si
+# Only committed changes are packaged (makepkg clones the repository).
+
+pkgname=nimbusphotos-git
+_pkgname=nimbusphotos
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Native KDE Plasma app to view and download iCloud Photos'
+arch=('x86_64' 'aarch64')
+url=''  # set once the project has a public home page
+license=('GPL-3.0-or-later')
+depends=(
+  'gcc-libs'
+  'glibc'
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-multimedia'
+  'kirigami'
+  'kirigami-addons'
+  'ki18n'
+  'kcoreaddons'
+  'kconfig'
+  'knotifications'
+  'kio'
+  'kcrash'
+  'kdbusaddons'
+  'kiconthemes'
+  'qqc2-desktop-style'
+  'qtkeychain-qt6'
+  'openssl'
+  'sqlite'
+)
+optdepends=(
+  'kimageformats: show HEIC/HEIF photos (with libheif)'
+  'libheif: HEIC/HEIF decoding for kimageformats'
+  'qt6-multimedia-ffmpeg: play videos and Live Photos'
+)
+makedepends=(
+  'cmake'
+  'extra-cmake-modules'
+  'git'
+  'ninja'
+)
+provides=("${_pkgname}")
+conflicts=("${_pkgname}")
+source=("${_pkgname}::git+file://$(realpath "${startdir}/../..")")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "${_pkgname}"
+  local base
+  base=$(sed -n 's/^project(nimbusphotos VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+  printf '%s.r%s.g%s' "${base}" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+  cmake -S "${_pkgname}" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DNIMBUS_FAKE_ICLOUD=OFF \
+    -DBUILD_TESTING=ON
+  cmake --build build
+}
+
+check() {
+  ctest --test-dir build --output-on-failure
+}
+
+package() {
+  DESTDIR="${pkgdir}" cmake --install build
+}

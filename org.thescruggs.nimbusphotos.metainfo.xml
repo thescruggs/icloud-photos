@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>org.thescruggs.nimbusphotos</id>
+  <launchable type="desktop-id">org.thescruggs.nimbusphotos.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Nimbus Photos</name>
+  <summary>View and download your iCloud Photos</summary>
+  <developer id="org.thescruggs">
+    <name>Nimbus Photos contributors</name>
+  </developer>
+  <description>
+    <p>
+      Nimbus Photos is a native KDE Plasma application for browsing an iCloud
+      Photos library. Thumbnails are cached on disk for fast browsing, and
+      original photos and videos are downloaded only when you ask for them.
+    </p>
+    <p>
+      Albums, folders, videos, Live Photos, shared albums and an iCloud Shared
+      Library are shown as well. Optionally, after you allow it in the settings,
+      you can mark favorites, create, rename and delete albums, add and remove
+      photos from albums, and upload photos and videos.
+    </p>
+    <p>
+      Nimbus Photos uses the same unofficial web interface as icloud.com. It is
+      not made or endorsed by Apple.
+    </p>
+  </description>
+  <categories>
+    <category>Graphics</category>
+    <category>Photography</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>nimbusphotos</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-28"/>
+  </releases>
+</component>

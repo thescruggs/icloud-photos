@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Nimbus Photos
+GenericName=iCloud Photos Viewer
+Comment=View and download your iCloud Photos
+Exec=nimbusphotos
+Icon=folder-cloud
+Terminal=false
+Categories=Qt;KDE;Graphics;Photography;Viewer;
+Keywords=icloud;photos;pictures;apple;cloud;
+StartupNotify=true
