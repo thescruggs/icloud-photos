@@ -9,7 +9,7 @@ pkgver=0.1.0
 pkgrel=1
 pkgdesc='Native KDE Plasma app to view and download iCloud Photos'
 arch=('x86_64' 'aarch64')
-url=''  # set once the project has a public home page
+url='https://github.com/thescruggs/icloud-photos'
 license=('GPL-3.0-or-later')
 depends=(
   'gcc-libs'

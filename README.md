@@ -4,7 +4,19 @@ A native KDE Plasma 6 app for viewing and downloading your iCloud Photos
 library. Thumbnails are cached on disk; originals are downloaded on demand to
 `~/Pictures`.
 
-Built with C++20, Qt 6, KDE Frameworks 6 and Kirigami. Licensed GPL-3.0-or-later.
+Built with C++20, Qt 6, KDE Frameworks 6 and Kirigami. Licensed
+GPL-3.0-or-later (see `LICENSE`).
+
+Nimbus Photos is an unofficial app. It is not made by, endorsed by or
+affiliated with Apple, and it talks to iCloud through the private interface
+of icloud.com, which Apple may change or block at any time. iCloud is a
+trademark of Apple Inc.
+
+## Install (Arch Linux)
+
+```sh
+cd packaging/arch && makepkg -si
+```
 
 ## Build
 

@@ -10,6 +10,8 @@
   <developer id="org.thescruggs">
     <name>Nimbus Photos contributors</name>
   </developer>
+  <url type="homepage">https://github.com/thescruggs/icloud-photos</url>
+  <url type="bugtracker">https://github.com/thescruggs/icloud-photos/issues</url>
   <description>
     <p>
       Nimbus Photos is a native KDE Plasma application for browsing an iCloud
